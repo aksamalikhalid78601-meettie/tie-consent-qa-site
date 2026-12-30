@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Home - Tie QA test site</title>
+<!-- TIE CONSENT QA TEST (QA banner) - remove after test -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var c=null;try{var m=document.cookie.match(/(?:^|; )cc_cookie=([^;]*)/);if(m)c=JSON.parse(decodeURIComponent(m[1]));}catch(e){}
+if(c&&c.categories){var a=c.categories.indexOf('analytics')>-1?'granted':'denied',k=c.categories.indexOf('marketing')>-1?'granted':'denied';
+gtag('consent','default',{analytics_storage:a,ad_storage:k,ad_user_data:k,ad_personalization:k});}})();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
+<script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.umd.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded',function(){
+function qaApply(){var a=CookieConsent.acceptedCategory('analytics')?'granted':'denied',k=CookieConsent.acceptedCategory('marketing')?'granted':'denied';
+gtag('consent','update',{analytics_storage:a,ad_storage:k,ad_user_data:k,ad_personalization:k});
+window.__qaConsent={analytics:a,marketing:k};
+if(window.Shopify&&Shopify.loadFeatures){Shopify.loadFeatures([{name:'consent-tracking-api',version:'0.1'}],function(err){if(err)return;Shopify.customerPrivacy.setTrackingConsent({analytics:a==='granted',marketing:k==='granted',preferences:a==='granted',sale_of_data:k==='granted'},function(){});});}}
+CookieConsent.run({hideFromBots:false,categories:{necessary:{enabled:true,readOnly:true},analytics:{},marketing:{}},onConsent:qaApply,onChange:qaApply,
+language:{default:'en',translations:{en:{consentModal:{title:'Cookies (Tie QA test banner)',description:'Test banner for Tie consent QA.',acceptAllBtn:'Accept all',acceptNecessaryBtn:'Reject all',showPreferencesBtn:'Manage'},
+preferencesModal:{title:'Cookie preferences',acceptAllBtn:'Accept all',acceptNecessaryBtn:'Reject all',savePreferencesBtn:'Save',sections:[{title:'Analytics',linkedCategory:'analytics'},{title:'Marketing',linkedCategory:'marketing'}]}}}}});
+});
+</script>
+<!-- END TIE CONSENT QA TEST (QA banner) -->
+
+<script>
+// Tie consent QA test site (staging account qatestconsentfresh). Not a real store.
+window.dataLayer=window.dataLayer||[];
+function qaCart(){var m=document.cookie.match(/(?:^|; )qa_cart=([^;]*)/);if(m)return m[1];var v='qa-'+Math.random().toString(36).slice(2,12);document.cookie='qa_cart='+v+'; path=/; max-age=2592000; SameSite=Lax';return v;}
+var QA_PRODUCT={name:'Tie QA Test Mug',id:'QA-PROD-1',sku:'QA-MUG-1',image:location.origin+'/mug.svg',variant_id:'QA-VAR-1',price:12.00,brand:'Tie QA',category:'Test',variant:'Default',productUrl:location.origin+'/product.html'};
+function qaPush(ev,bucket,extra,qty){var p=Object.assign({},QA_PRODUCT);if(qty)p.quantity=qty;var e={currencyCode:'USD'};e[bucket]=Object.assign({products:[p]},extra||{});
+dataLayer.push({ecommerce:null});dataLayer.push(Object.assign({event:ev,rr_cart_id:qaCart(),email_address:null,ecommerce:e},window.QA_BUYER||{}));
+var l=document.getElementById('log');if(l)l.textContent+=ev+' pushed\n';}
+</script>
+<!-- Tie -->
+<script>!function(){"use strict";function l(e){for(var t=e,r=0,n=document.cookie.split(";");r<n.length;r++){var o=n[r].split("=");if(o[0].trim()===t)return o[1]}}function s(e){return localStorage.getItem(e)}function u(e){return window[e]}function A(e,t){e=document.querySelector(e);return t?null==e?void 0:e.getAttribute(t):null==e?void 0:e.textContent}var e=window,t=document,r="script",n="dataLayer",o="https://ss3.zone.qa-fresh.meettie-labshop.com",a="",i="egasjjany",c="7aa3ilpm=EApcLT4%2BTDchLVk6OScyQQ9TU0RbVQUJRAMEDx4HCAJUAgAIGRsOF1cNDgc%3D",g="cookie",v="_shopify_y",E="",d=!1;try{var d=!!g&&(m=navigator.userAgent,!!(m=new RegExp("Version/([0-9._]+)(.*Mobile)?.*Safari.*").exec(m)))&&16.4<=parseFloat(m[1]),f="stapeUserId"===g,I=d&&!f?function(e,t,r){void 0===t&&(t="");var n={cookie:l,localStorage:s,jsVariable:u,cssSelector:A},t=Array.isArray(t)?t:[t];if(e&&n[e])for(var o=n[e],a=0,i=t;a<i.length;a++){var c=i[a],c=r?o(c,r):o(c);if(c)return c}else console.warn("invalid uid source",e)}(g,v,E):void 0;d=d&&(!!I||f)}catch(e){console.error(e)}var m=e,g=(m[n]=m[n]||[],m[n].push({"gtm.start":(new Date).getTime(),event:"gtm.js"}),t.getElementsByTagName(r)[0]),v=I?"&bi="+encodeURIComponent(I):"",E=t.createElement(r),f=(d&&(i=8<i.length?i.replace(/([a-z]{8}$)/,"kp$1"):"kp"+i),!d&&a?a:o);E.async=!0,E.src=f+"/"+i+".js?"+c+v,null!=(e=g.parentNode)&&e.insertBefore(E,g)}();</script>
+<!-- End Tie -->
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px}nav a{margin-right:12px}button{padding:8px 14px}pre{background:#f4f4f4;padding:8px}</style>
+</head><body>
+<p><b>Tie consent QA test site.</b> Not a real store. Nothing is sold.</p>
+<nav><a href="/">Home</a><a href="/product.html">Product</a><a href="/checkout.html">Checkout</a><a href="#" onclick="CookieConsent.showPreferences();return false">Cookie settings</a></nav>
+<h1>Home</h1>
+<p>Home page. The Tie Pixel loads here.</p><p><a href="/product.html">See the test mug</a></p>
+<pre id="log"></pre>
+
+</body></html>
